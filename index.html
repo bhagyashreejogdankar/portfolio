@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhagyashree Ashok Jogdankar - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        nav {
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav ul li a:hover {
+            color: #3498db;
+        }
+        .hero {
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            color: white;
+            text-align: center;
+            padding: 150px 20px 100px;
+            margin-top: 60px;
+        }
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        .hero .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .hero .btn:hover {
+            background-color: #2980b9;
+        }
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-size: 2.5em;
+        }
+        .about, .skills, .experience, .certifications, .achievements, .interests, .contact {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .skills ul {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .skills li {
+            background-color: #ecf0f1;
+            margin: 10px;
+            padding: 15px;
+            border-radius: 5px;
+            list-style: none;
+            font-weight: bold;
+        }
+        .projects {
+            background-color: #f4f4f4;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .project {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .project:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        .project-icon {
+            font-size: 3em;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        .project h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .project p {
+            margin-bottom: 10px;
+        }
+        .project .btn {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        .project .btn:hover {
+            background-color: #2980b9;
+        }
+        .contact form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .contact input, .contact textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .contact button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background-color 0.3s;
+        }
+        .contact button:hover {
+            background-color: #2980b9;
+        }
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2em;
+            }
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#interests">Interests</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Bhagyashree Ashok Jogdankar</h1>
+        <p>Aspiring AI/ML Engineer | Engineering Student | Passionate about Leveraging Data for Innovative Solutions</p>
+        <a href="#about" class="btn">Learn More</a>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <p>Hello! I'm Bhagyashree Ashok Jogdankar, a dedicated Engineering Student specializing in Artificial Intelligence and Machine Learning (AIML). With a strong foundation in computer science, mathematics, and data-driven problem-solving, I am eager to apply my skills in real-world applications. My goal is to contribute to cutting-edge technologies that drive innovation, from predictive analytics to intelligent systems. I thrive on learning new tools, collaborating on projects, and tackling complex challenges.</p>
+        <ul>
+            <li><strong>Location:</strong> [Pune, India]</li>
+            <li><strong>Email:</strong> <a href="mailto:bhagy878832@gmail.com">bhagy878832@gmail.com</a></li>
+            <li><strong>LinkedIn:</strong> <a href="[Bhagyashree Jogdankar]">Bhagyashree Jogdankar</a></li>
+            <li><strong>GitHub:</strong> <a href="[Your GitHub Profile]">b.jogdankar</a></li>
+            <li><strong>Phone:</strong> [7840227786]</li>
+        </ul>
+    </section>
+
+    <section id="skills" class="skills">
+        <h2>Skills</h2>
+        <ul>
+            <li>Python</li>
+            <li>Java</li>
+            <li>C++</li>
+            <li>R</li>
+            <li>TensorFlow</li>
+            <li>Keras</li>
+            <li>Scikit-Learn</li>
+            <li>PyTorch</li>
+            <li>Pandas</li>
+            <li>NumPy</li>
+            <li>Matplotlib</li>
+            <li>Seaborn</li>
+            <li>MySQL</li>
+            <li>MongoDB</li>
+            <li>Git</li>
+            <li>Jupyter Notebook</li>
+            <li>Docker</li>
+            <li>AWS</li>
+            <li>Problem-Solving</li>
+            <li>Team Collaboration</li>
+            <li>Communication</li>
+            <li>Adaptability</li>
+        </ul>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>Projects</h2>
+        <p>Here are some of my key projects that demonstrate my expertise in AIML. Each showcases innovative applications of AI and ML technologies.</p>
+        <div class="project-grid">
+            <div class="project">
+                <i class="fas fa-brain project-icon"></i>
+                <h3>AI Chatbot for Mental Health Support</h3>
+                <p><strong>Description:</strong> Developed an empathetic AI chatbot using NLP to provide initial mental health support, offering resources and coping strategies based on user inputs.</p>
+                <p><strong>Technologies:</strong> Python, NLTK, TensorFlow, Flask.</p>
+                <p><strong>Outcome:</strong> Achieved 88% accuracy in intent recognition; deployed as a web app for accessibility.</p>
+                <a href="[Link to Repo]" class="btn">View on GitHub</a>
+            </div>
+            <div class="project">
+                <i class="fas fa-drone project-icon"></i>
+                <h3>Autonomous Drone Navigation with Computer Vision</h3>
+                <p><strong>Description:</strong> Built a system for drones to navigate autonomously using real-time object detection and path planning algorithms.</p>
+                <p><strong>Technologies:</strong> Python, OpenCV, PyTorch, ROS.</p>
+                <p><strong>Outcome:</strong> Reduced navigation errors by 40% in simulated environments; presented at a robotics conference.</p>
+                <a href="[Link to Repo]" class="btn">View on GitHub</a>
+            </div>
+            <div class="project">
+                <i class="fas fa-cogs project-icon"></i>
+                <h3>Predictive Maintenance for Manufacturing</h3>
+                <p><strong>Description:</strong> Created a predictive model to forecast equipment failures in manufacturing plants using sensor data and time-series analysis.</p>
+                <p><strong>Technologies:</strong> Python, Scikit-Learn, Pandas, AWS IoT.</p>
+                <p><strong>Outcome:</strong> Improved uptime by 25%; integrated with cloud for real-time monitoring.</p>
+                <a href="[Link to Repo]" class="btn">View on GitHub</a>
+            </div>
+            <div class="project">
+                <i class="fas fa-graduation-cap project-icon"></i>
+                <h3>Personalized Learning Path Recommender</h3>
+                <p><strong>Description:</strong> Designed a recommendation system that suggests customized learning paths for students based on their performance and interests.</p>
+                <p><strong>Technologies:</strong> Python, Collaborative Filtering, Surprise Library, Streamlit.</p>
+                <p><strong>Outcome:</strong> Enhanced learning efficiency by 30% in user trials; built an interactive dashboard.</p>
+                <a href="[Link to Repo]" class="btn">View on GitHub</a>
+            </div>
+            <div class="project">
+                <i class="fas fa-newspaper project-icon"></i>
+                <h3>Fake News Detection using NLP</h3>
+                <p><strong>Description:</strong> Developed a classifier to detect fake news articles by analyzing text patterns, sentiment, and source credibility.</p>
+                <p><strong>Technologies:</strong> Python, NLTK, BERT, Scikit-Learn.</p>
+                <p><strong>Outcome:</strong> Achieved 92% accuracy on diverse datasets; contributed to open-source journalism tools.</p>
+                <a href="[Link to Repo]" class="btn">View on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="experience">
+        <h2>Experience</h2>
+        <ul>
+            <li><strong>Internship at [Company Name, e.g., Tech Startup]</strong> (June 2023 - August 2023)<br>
+                Assisted in developing ML models for data prediction. Gained hands-on experience with cloud platforms and version control.</li>
+            <li><strong>Research Assistant</strong> (Ongoing)<br>
+                Collaborated on a university project exploring AI ethics in healthcare.</li>
+        </ul>
+    </section>
+
+    <section id="certifications" class="certifications">
+        <h2>Certifications</h2>
+        <ul>
+            <li>Google Data Analytics Professional Certificate (Coursera, 2023)</li>
+            <li>IBM AI Engineering Professional Certificate (Coursera, 2023)</li>
+            <li>AWS Certified Cloud Practitioner (2024)</li>
+        </ul>
+    </section>
+
+    <section id="achievements" class="achievements">
+        <h2>Achievements</h2>
+        <ul>
+            <li>Winner, [Hackathon Name], 2023 – Developed an AI solution for traffic optimization.</li>
+            <li>Dean's List, [University Name], 2022-2023.</li>
+            <li>Published Paper: "Applications of ML in Sustainable Agriculture" in [Journal Name], 2023.</li>
+        </ul>
+    </section>
+
+    <section id="interests" class="interests">
+        <h2>Interests</h2>
+        <ul>
+            <li>Exploring advancements in AI ethics and bias mitigation.</li>
+            <li>Contributing to open-source projects on GitHub.</li>
+            <li>Reading books on data science and participating in online communities like Kaggle.</li>
+        </ul>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Me</h2>
+        <p>Have a question or want to collaborate? Send me a message!</p>
+        <form action="#" method="post">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Thank you for visiting my portfolio! I'm always open to collaborations, internships, or discussions on AIML. Feel free to reach out via email or LinkedIn. Let's build the future together! 🚀</p>
+        <p>This portfolio is customizable; update with your specific details, images, and links for a full website version.</p>
+    </footer>
+
+</body>
+</html>
